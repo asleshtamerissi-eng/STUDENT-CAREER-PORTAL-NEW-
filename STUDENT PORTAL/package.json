@@ -1,0 +1,13 @@
+{
+  "name": "student-career-portal",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "node -e \"const fs=require('fs');fs.mkdirSync('dist',{recursive:true});fs.copyFileSync('Student Career Portal (1).html','dist/index.html');\""
+  },
+  "dependencies": {
+    "@netlify/blobs": "^8.1.2",
+    "@netlify/functions": "^3.1.0"
+  }
+}

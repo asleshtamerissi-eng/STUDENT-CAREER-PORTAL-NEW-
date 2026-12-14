@@ -1,0 +1,256 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Student Career Portal</title>
+<meta name="claude:search" content="A career portal website for students with student login, admin login and new student registration. It has a flashing news ticker for internships, jobs and exams, a five-slide carousel of scholarship, course, aptitude, government job and internship links with a dropdown on every slide, and deadline notifications. Colourful blue and orange design, similar to a college placement or career guidance site.">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#F1F5FB;--cd:#fff;--tx:#0F172A;--mu:#475569;--bd:#D5DCE8;--ib:#7C8AA5;--hd:#0F2A6B;--lk:#1D4ED8;--er:#B91C1C;--ok:#047857;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0B1220;--cd:#141C2F;--tx:#E6EBF5;--mu:#A9B4C9;--bd:#2A3552;--ib:#6B7BA0;--hd:#E6EBF5;--lk:#8DB0FF;--er:#FCA5A5;--ok:#6EE7B7;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0B1220;--cd:#141C2F;--tx:#E6EBF5;--mu:#A9B4C9;--bd:#2A3552;--ib:#6B7BA0;--hd:#E6EBF5;--lk:#8DB0FF;--er:#FCA5A5;--ok:#6EE7B7;color-scheme:dark}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*,::before,::after{box-sizing:inherit}
+body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.5 Inter,system-ui,sans-serif}
+h1,h2,h3{margin:0;font-family:'Space Grotesk',Inter,system-ui,sans-serif;color:var(--hd)}
+a{color:inherit;text-decoration:none}button,input,select{font:inherit}button{cursor:pointer}
+[hidden]{display:none!important}
+:focus-visible{outline:3px solid #F97316;outline-offset:2px}
+.w{max-width:1200px;margin:0 auto;padding:0 40px}
+.tb{background:var(--cd);border-bottom:1px solid var(--bd)}
+.tb .w{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;min-height:72px}
+.br{display:flex;align-items:center;gap:12px;font:700 20px 'Space Grotesk',sans-serif;color:var(--hd)}
+.lg{width:40px;height:40px;border-radius:12px;background:linear-gradient(135deg,#1D4ED8,#EA580C);display:grid;place-items:center;flex-shrink:0}
+.rt{display:flex;align-items:center;gap:12px;position:relative}
+.ib{position:relative;width:44px;height:44px;border-radius:50%;border:1px solid var(--ib);background:var(--cd);color:var(--hd);display:grid;place-items:center}
+.bg{position:absolute;top:-2px;right:-2px;min-width:20px;height:20px;border-radius:10px;background:#C2410C;color:#fff;font-size:12px;font-weight:600;display:grid;place-items:center}
+.av{width:44px;height:44px;border-radius:50%;background:#0F2A6B;color:#fff;font-weight:600;display:grid;place-items:center}
+.ob{min-height:44px;padding:0 16px;border-radius:10px;border:1px solid var(--ib);background:var(--cd);color:var(--tx)}
+.bp{position:absolute;right:0;top:calc(100% + 8px);width:min(360px,90vw);background:var(--cd);border:1px solid var(--bd);border-radius:16px;padding:16px;box-shadow:0 12px 32px rgba(15,23,42,.25);z-index:5;display:flex;flex-direction:column;gap:4px}
+.bp a{display:flex;flex-direction:column;padding:10px 0;border-top:1px solid var(--bd);font-size:14px}
+.bp a span,.rw small{color:var(--mu)}
+.ln{min-height:44px;border:0;background:none;color:var(--lk);font-weight:600;text-align:left;padding:0}
+.tk{background:#0F2A6B;color:#fff;font-size:14px}
+.tk .w{display:flex;align-items:center;gap:20px;min-height:48px}
+.lv{flex-shrink:0;display:inline-flex;align-items:center;gap:8px;background:#B91C1C;padding:4px 12px;border-radius:6px;font-weight:700;font-size:12px;letter-spacing:.08em}
+.lv i{width:8px;height:8px;border-radius:50%;background:#fff}
+.bl{animation:bk 1.1s infinite}
+@keyframes bk{50%{opacity:.25}}
+.tw{overflow:hidden;flex:1}
+.tt{display:inline-flex;white-space:nowrap;animation:mq linear infinite}
+.tt:hover{animation-play-state:paused}
+.g{display:inline-flex;gap:48px;padding-right:48px}
+.g b{color:#FDE68A}.g em{font-style:normal;opacity:.85}
+@keyframes mq{to{transform:translateX(-50%)}}
+@media(prefers-reduced-motion:reduce){.tt,.bl{animation:none}.tw{overflow-x:auto}}
+.pd{padding-top:32px;padding-bottom:32px}
+.mu{color:var(--mu);margin:4px 0 0}
+.hero{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(280px,1fr);gap:24px;margin-top:20px}
+.vp{overflow:hidden;border-radius:24px}
+.tr{display:flex;transition:transform .5s ease}
+.sl{position:relative;overflow:hidden;flex:0 0 100%;min-height:420px;padding:40px;color:#fff;display:flex;flex-direction:column;gap:18px}
+.sl>*{position:relative}
+.sl>.o1,.sl>.o2,.sl>.bi{position:absolute}
+.o1{right:-70px;top:-70px;width:260px;height:260px;border-radius:50%;background:#F97316;opacity:.85}
+.o2{right:120px;bottom:-60px;width:170px;height:170px;border-radius:50%;background:rgba(255,255,255,.12)}
+.bi{right:44px;top:40px}
+.sl h2{color:#fff;font-size:38px}
+.sl p{margin:0;max-width:440px;color:rgba(255,255,255,.95)}
+.pl{align-self:flex-start;background:rgba(255,255,255,.2);border-radius:999px;padding:6px 14px;font-size:13px;font-weight:600}
+.ch,.dd{display:flex;flex-wrap:wrap;gap:12px;align-items:flex-end}
+.chip{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 16px;border-radius:999px;background:#fff;color:#1E3A8A;font-weight:600;font-size:14px}
+.dd{margin-top:auto}
+.dd label{display:flex;flex-direction:column;gap:6px;font-size:13px;font-weight:600;color:#fff}
+.dd select{height:44px;min-width:240px;max-width:100%;border-radius:10px;border:0;padding:0 12px;background:#fff;color:#0F172A}
+.go{display:inline-flex;align-items:center;height:44px;padding:0 20px;border-radius:10px;background:#0F172A;color:#fff;font-weight:600}
+.go.off{opacity:.55;pointer-events:none}
+.cn{display:flex;align-items:center;justify-content:center;gap:12px;margin-top:12px}
+.ds{display:flex}
+.dt{width:32px;height:44px;border:0;background:none;display:grid;place-items:center;padding:0}
+.dt::before{content:"";width:10px;height:10px;border-radius:5px;background:var(--mu);opacity:.5;transition:.2s}
+.dt.on::before{width:28px;background:var(--lk);opacity:1}
+.pn,.dl{background:var(--cd);border:1px solid var(--bd);border-radius:24px;padding:24px}
+.dl{display:flex;flex-direction:column}
+.dl h2,.pn h2{font-size:20px;margin-bottom:8px}
+.rw{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 0;border-top:1px solid var(--bd)}
+.rw small{display:block}
+.pl2{border-radius:999px;padding:4px 12px;font-size:13px;font-weight:600;white-space:nowrap;background:#DBEAFE;color:#1E3A8A}
+.pl2.ur{background:#FFEDD5;color:#9A3412}
+.dl .ln{margin-top:auto;padding-top:12px}
+.au{display:grid;grid-template-columns:1fr 1fr}
+.hb{position:relative;overflow:hidden;padding:64px 48px;background:linear-gradient(135deg,#1D4ED8,#0F2A6B);color:#fff;display:flex;flex-direction:column;gap:20px;justify-content:center}
+.hb::after{content:"";position:absolute;right:-80px;bottom:-80px;width:300px;height:300px;border-radius:50%;background:#F97316;opacity:.85}
+.hb>*{position:relative;z-index:1}
+.hb h1{color:#fff;font-size:40px}.hb p,.hb li{font-size:17px;margin:0}.hb ul{margin:0;padding-left:20px}
+.cd{align-self:center;margin:32px auto;width:min(480px,calc(100% - 32px));background:var(--cd);border:1px solid var(--bd);border-radius:24px;padding:28px}
+.tabs{display:flex;gap:4px;margin-bottom:16px;border-bottom:1px solid var(--bd)}
+.tabs button{flex:1;min-height:44px;border:0;background:none;color:var(--mu);font-weight:500;border-bottom:3px solid transparent}
+.tabs [aria-selected=true]{color:var(--lk);font-weight:600;border-color:var(--lk)}
+form{display:flex;flex-direction:column;gap:14px}
+label{display:flex;flex-direction:column;gap:6px;font-size:14px;font-weight:500;color:var(--mu)}
+input:not([type=checkbox]),.pn select{height:44px;border:1px solid var(--ib);border-radius:10px;padding:0 12px;background:var(--cd);color:var(--tx)}
+fieldset{border:1px solid var(--bd);border-radius:10px;display:flex;flex-wrap:wrap;gap:8px 16px;padding:10px 12px;margin:0}
+legend{font-size:14px;color:var(--mu);padding:0 4px}
+.ck{flex-direction:row;align-items:center;gap:8px;min-height:32px}
+.ck input{width:20px;height:20px}
+.bt{height:48px;border:0;border-radius:10px;background:#1D4ED8;color:#fff;font-weight:600}
+.er,.ms{margin:12px 0 0;min-height:1.5em;font-size:14px;color:var(--er)}
+.ms{color:var(--ok);margin:0 0 12px}
+.hn{margin:0;font-size:14px;color:var(--mu)}
+.st{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:16px;margin:20px 0}
+.st div{background:var(--cd);border:1px solid var(--bd);border-radius:16px;padding:16px;color:var(--mu)}
+.st b{display:block;font:700 32px 'Space Grotesk',sans-serif;color:var(--hd)}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-bottom:24px}
+.g2 .pn{margin:0}.pn{margin-bottom:24px}
+.t2{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:14px}
+th,td{text-align:left;padding:10px 8px;border-top:1px solid var(--bd);vertical-align:top}
+.ft{padding-bottom:32px;font-size:14px;color:var(--mu)}
+@media(max-width:820px){.au,.hero,.g2{grid-template-columns:1fr}.w{padding:0 20px}.sl{padding:28px 24px}.hb{padding:40px 24px}.bi{display:none}}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<script>
+(()=>{
+const M={},L=(k,d)=>{if(k in M)return M[k];try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}},W=(k,v)=>{M[k]=v;try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
+const E=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)],App=$('#app');
+const H=async s=>{try{return[...new Uint8Array(await crypto.subtle.digest('SHA-256',new TextEncoder().encode(s)))].map(x=>x.toString(16).padStart(2,'0')).join('')}catch(e){return btoa(unescape(encodeURIComponent(s)))}};
+const fx=s=>{s=s.trim();if(!/^https?:\/\//i.test(s))s='https://'+s;try{const u=new URL(s);return/^https?:$/.test(u.protocol)&&u.hostname.includes('.')?u.href:''}catch(e){return''}};
+const P={sch:'<path d="M2 9l10-5 10 5-10 5z"/><path d="M6 11v5c0 1.5 3 3 6 3s6-1.5 6-3v-5"/>',crs:'<path d="M4 5a2 2 0 012-2h13v16H6a2 2 0 00-2 2z"/><path d="M4 21V5"/>',apt:'<path d="M9 18h6M10 21h4M12 3a6 6 0 00-4 10.5c.7.7 1 1.3 1 2.5h6c0-1.2.3-1.8 1-2.5A6 6 0 0012 3z"/>',gov:'<path d="M3 10l9-6 9 6M5 10v8M9 10v8M15 10v8M19 10v8M3 21h18"/>',int:'<rect x="3" y="7" width="18" height="13" rx="2"/><path d="M9 7V5a2 2 0 012-2h2a2 2 0 012 2v2M3 13h18"/>'};
+const sv=(p,s=22,c='#fff',w=2)=>`<svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="${c}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${p}</svg>`;
+const EX=sv('<path d="M7 17L17 7M8 7h9v9"/>',14,'#1E3A8A',2.5);
+const C=[['sch','Scholarships','National, state and private scholarships for every level of study.','#1D4ED8,#1E3A8A'],['crs','Courses','Free and paid courses from government and global platforms.','#0F766E,#115E59'],['apt','Aptitude','Practice tests, mock exams and coding practice for placements.','#6D28D9,#4C1D95'],['gov','Govt Jobs and Exams','Official recruitment and exam sites for central and state jobs.','#C2410C,#9A3412'],['int','Internships and Jobs','Internships and fresher jobs from top portals and companies.','#BE185D,#831843']];
+const LB={sch:'Scholarship',crs:'Course',apt:'Aptitude',gov:'Govt job or exam',int:'Internship or job'};
+const SRC={
+sch:`National Scholarship Portal|scholarships.gov.in|Government
+AICTE Schemes|www.aicte-india.org/schemes/students-development-schemes|Government
+UGC|www.ugc.gov.in|Government
+Mahadbt Maharashtra|mahadbt.maharashtra.gov.in|Government
+Buddy4Study|www.buddy4study.com|Private
+Vidyasaarathi|www.vidyasaarathi.co.in|Private
+Tata Trusts|www.tatatrusts.org|Private
+Reliance Foundation|www.reliancefoundation.org|Private
+Kotak Education Foundation|www.kotakeducationfoundation.org|Private
+DAAD India|www.daad.in|Study abroad
+Chevening|www.chevening.org|Study abroad
+Commonwealth Scholarships|cscuk.fcdo.gov.uk|Study abroad
+Inlaks Foundation|www.inlaksfoundation.org|Study abroad`,
+crs:`NPTEL|nptel.ac.in|Government
+SWAYAM|swayam.gov.in|Government
+Skill India Digital|www.skillindiadigital.gov.in|Government
+FutureSkills Prime|www.futureskillsprime.in|Government
+Infosys Springboard|infyspringboard.onwingspan.com|Free
+freeCodeCamp|www.freecodecamp.org|Free
+Khan Academy|www.khanacademy.org|Free
+Microsoft Learn|learn.microsoft.com|Free
+Grow with Google|grow.google|Free
+Coursera|www.coursera.org|Global platforms
+edX|www.edx.org|Global platforms
+Udemy|www.udemy.com|Global platforms
+LinkedIn Learning|www.linkedin.com/learning|Global platforms
+Internshala Trainings|trainings.internshala.com|Global platforms`,
+apt:`IndiaBix|www.indiabix.com|Practice
+PrepInsta|prepinsta.com|Practice
+Sanfoundry|www.sanfoundry.com|Practice
+Examveda|www.examveda.com|Practice
+Jagran Josh|www.jagranjosh.com|Practice
+GeeksforGeeks|www.geeksforgeeks.org|Coding
+LeetCode|leetcode.com|Coding
+HackerRank|www.hackerrank.com|Coding
+CodeChef|www.codechef.com|Coding
+Testbook|testbook.com|Mock tests
+Oliveboard|www.oliveboard.in|Mock tests
+Adda247|www.adda247.com|Mock tests
+Unacademy|unacademy.com|Mock tests`,
+gov:`National Career Service|www.ncs.gov.in|Job portals
+Employment News|www.employmentnews.gov.in|Job portals
+Sarkari Result|www.sarkariresult.com|Job alerts
+FreeJobAlert|www.freejobalert.com|Job alerts
+UPSC|upsc.gov.in|Exams
+SSC|ssc.gov.in|Exams
+IBPS|www.ibps.in|Exams
+NTA|nta.ac.in|Exams
+Indian Railways|indianrailways.gov.in|Exams
+Karnataka PSC|kpsc.kar.nic.in|State
+SBI Careers|sbi.co.in/web/careers|Banking
+RBI Opportunities|opportunities.rbi.org.in|Banking
+ISRO|www.isro.gov.in|Science
+DRDO|www.drdo.gov.in|Science
+Indian Army|joinindianarmy.nic.in|Defence
+Indian Navy|www.joinindiannavy.gov.in|Defence`,
+int:`Internshala|internshala.com|Internships
+AICTE Internship|internship.aicte-india.org|Internships
+Unstop|unstop.com|Internships
+Cuvette|cuvette.tech|Internships
+Wellfound|wellfound.com|Startups
+LinkedIn Jobs|www.linkedin.com/jobs|Job portals
+Indeed India|in.indeed.com|Job portals
+Naukri|www.naukri.com|Job portals
+foundit|www.foundit.in|Job portals
+Shine|www.shine.com|Job portals
+Glassdoor|www.glassdoor.co.in|Job portals
+FreshersWorld|www.freshersworld.com|Job portals
+Apna|apna.co|Job portals
+Google Careers|careers.google.com|Companies
+Microsoft Careers|careers.microsoft.com|Companies
+TCS Careers|www.tcs.com/careers|Companies
+Infosys Careers|www.infosys.com/careers|Companies
+Wipro Careers|careers.wipro.com|Companies`};
+const BASE={};let T=0;for(const k in SRC){BASE[k]=SRC[k].split('\n').map(l=>{const p=l.split('|');return{n:p[0],u:'https://'+p[1],g:p[2]}});T+=BASE[k].length}
+const srcs=c=>[...BASE[c],...L('scp_x',[]).filter(x=>x.c==c).map(x=>({n:x.n,u:x.u,g:'Added by admin'}))];
+const SEED=[['SSC exam notices and registration updates','gov',3,'ssc.gov.in',1],['Scholarship applications on the National Scholarship Portal','sch',7,'scholarships.gov.in',0],['New internship openings on Internshala','int',12,'internshala.com',1],['UPSC notifications: check the official calendar','gov',20,'upsc.gov.in',0],['NPTEL and SWAYAM course enrolment','crs',9,'nptel.ac.in',0],['Aptitude mock tests for campus placements','apt',5,'prepinsta.com',0]];
+const dt=o=>new Date(Date.now()+o*864e5).toISOString().slice(0,10);
+const news=()=>{let n=L('scp_n',null);if(!n){n=SEED.map((x,i)=>({id:'n'+i,t:x[0],c:x[1],d:dt(x[2]),u:'https://'+x[3],f:x[4]}));W('scp_n',n)}return n};
+const users=()=>L('scp_u',[]);
+const days=d=>Math.round((new Date(d+'T00:00:00')-new Date(new Date().toDateString()))/864e5);
+const lab=n=>n<0?'Closed':n==0?'Today':n==1?'Tomorrow':'In '+n+' days';
+const alerts=u=>news().filter(n=>!u.i.length||u.i.includes(n.c)).map(n=>({...n,k:days(n.d)})).filter(n=>n.k>=0&&n.k<=14).sort((a,b)=>a.k-b.k);
+let st={a:'in',e:'',m:'',i:0},tm;
+const hdr=r=>`<header class="tb"><div class="w"><span class="br"><span class="lg">${sv(P.sch)}</span>Student Career Portal</span><div class="rt">${r}</div></header>`.replace('</div></header>','</div></div></header>');
+const bn=()=>!('Notification' in window)?'Browser alerts are not supported here':Notification.permission=='granted'?'Browser alerts are on':'Turn on browser alerts';
+const auth=()=>{const f={in:`<form id="f-in"><label>Email or Student ID<input name="id" required autocomplete="username"></label><label>Password<input name="pw" type="password" required autocomplete="current-password"></label><button class="bt">Log in</button><p class="hn">New here? Open the Register tab.</p></form>`,
+ad:`<form id="f-ad"><label>Admin ID<input name="id" required autocomplete="username"></label><label>Password<input name="pw" type="password" required autocomplete="current-password"></label><button class="bt">Log in as admin</button><p class="hn">Demo admin: admin / admin123</p></form>`,
+rg:`<form id="f-rg"><label>Full name<input name="n" required></label><label>Email<input name="e" type="email" required autocomplete="email"></label><label>Phone<input name="p" inputmode="tel" required></label><label>College<input name="c" required></label><label>Course and year<input name="y" required></label><label>State<input name="s"></label><label>Password (6 or more characters)<input name="pw" type="password" minlength="6" required autocomplete="new-password"></label><fieldset><legend>Alerts I want</legend>${C.map(c=>`<label class="ck"><input type="checkbox" name="i" value="${c[0]}" checked>${c[1]}</label>`).join('')}</fieldset><button class="bt">Create account</button></form>`}[st.a];
+return `<main class="au"><section class="hb"><span class="lg">${sv(P.sch)}</span><h1>Student Career Portal</h1><p>Scholarships, courses, aptitude practice, government jobs and internships, with deadline alerts that match your interests.</p><ul><li>${T}+ official and trusted links</li><li>A live ticker for jobs, exams and internships</li><li>Reminders before every deadline you follow</li></ul></section><section class="cd"><div class="tabs" role="tablist">${[['in','Student login'],['ad','Admin login'],['rg','Register']].map(t=>`<button role="tab" aria-selected="${st.a==t[0]}" data-a="tab" data-v="${t[0]}">${t[1]}</button>`).join('')}</div>${f}<p class="er" role="alert">${E(st.e)}</p></section></main>`};
+const slide=(c,i)=>{const s=srcs(c[0]),g={};s.forEach(x=>(g[x.g]=g[x.g]||[]).push(x));
+return `<article class="sl" style="background:linear-gradient(135deg,${c[3]})"><i class="o1"></i><i class="o2"></i>${sv(P[c[0]],88,'#fff',1.5).replace('<svg','<svg class="bi"')}<span class="pl">Slide ${i+1} of 5</span><h2>${c[1]}</h2><p>${c[2]}</p><div class="ch">${s.slice(0,4).map(x=>`<a class="chip" href="${E(x.u)}" target="_blank" rel="noopener">${E(x.n)}${EX}</a>`).join('')}</div><div class="dd"><label>All ${s.length} sources<select class="sel" aria-label="Choose a source in ${c[1]}"><option value="">Choose a source…</option>${Object.keys(g).map(k=>`<optgroup label="${E(k)}">${g[k].map(x=>`<option value="${E(x.u)}">${E(x.n)}</option>`).join('')}</optgroup>`).join('')}</select></label><a class="go off" aria-disabled="true" target="_blank" rel="noopener">Open site</a></div></article>`};
+const stud=u=>{const al=alerts(u),seen=L('scp_seen_'+u.id,[]),un=al.filter(x=>!seen.includes(x.id)).length,
+tk=news().map(n=>({...n,k:days(n.d)})).filter(n=>n.k>=0).sort((a,b)=>(b.f||0)-(a.f||0)||a.k-b.k),
+it=tk.map(n=>`<a href="${E(n.u)}" target="_blank" rel="noopener"><b class="${n.f?'bl':''}">${LB[n.c]}:</b> ${E(n.t)} <em>(${lab(n.k).toLowerCase()})</em></a>`).join('');
+const arr=d=>sv(`<path d="${d}"/>`,18,'currentColor',2.5);
+return hdr(`<button class="ib" data-a="bell" aria-label="Notifications, ${un} unread">${sv('<path d="M6 8a6 6 0 0112 0c0 7 3 8 3 8H3s3-1 3-8M10 20a2 2 0 004 0"/>',20,'currentColor')}<span class="bg" id="bgc" ${un?'':'hidden'}>${un}</span></button><span class="av" title="${E(u.id)}">${E(u.n[0].toUpperCase())}</span><button class="ob" data-a="out">Log out</button><div class="bp" id="bp" hidden><h3>Notifications</h3>${al.length?al.map(x=>`<a href="${E(x.u)}" target="_blank" rel="noopener"><b>${LB[x.c]} deadline: ${lab(x.k).toLowerCase()}</b><span>${E(x.t)}</span></a>`).join(''):'<p class="hn">You are all caught up.</p>'}<button class="ln" data-a="notif">${bn()}</button></div>`)+
+`<div class="tk"><div class="w"><span class="lv"><i class="bl"></i>LIVE</span><div class="tw"><div class="tt" style="animation-duration:${Math.max(25,tk.length*9)}s">${tk.length?`<span class="g">${it}</span><span class="g" aria-hidden="true" inert>${it}</span>`:'<span class="g">No open notices right now.</span>'}</div></div></div></div>`+
+`<main class="w pd"><h1>Welcome back, ${E(u.n.split(' ')[0])}</h1><p class="mu">Student ID ${E(u.id)}. ${E(u.c)}.</p><div class="hero"><div class="cr"><div class="vp"><div class="tr" id="tr">${C.map(slide).join('')}</div></div><div class="cn"><button class="ib" data-a="prev" aria-label="Previous slide">${arr('M15 5l-7 7 7 7')}</button><div class="ds">${C.map((c,i)=>`<button class="dt" data-a="dot" data-v="${i}" aria-label="Go to ${c[1]}"></button>`).join('')}</div><button class="ib" data-a="next" aria-label="Next slide">${arr('M9 5l7 7-7 7')}</button></div></div><aside class="dl"><h2>Your deadlines</h2>${al.length?al.slice(0,5).map(x=>`<a class="rw" href="${E(x.u)}" target="_blank" rel="noopener"><span><b>${E(x.t)}</b><small>${LB[x.c]}</small></span><span class="pl2 ${x.k<=3?'ur':''}">${lab(x.k)}</span></a>`).join(''):'<p class="hn">No deadlines in the next 14 days for your interests.</p>'}<button class="ln" data-a="notif">${bn()}</button></aside></div></main><footer class="w ft">Prototype: accounts and notices are saved only in this browser.</footer>`};
+const admin=()=>{const us=users(),nw=news().slice().sort((a,b)=>a.d<b.d?-1:1),ex=L('scp_x',[]);
+const sel=(f)=>C.map(c=>`<option value="${c[0]}">${f(c)}</option>`).join('');
+return hdr(`<span class="pl2">Admin</span><button class="ob" data-a="out">Log out</button>`)+`<main class="w pd"><h1>Admin dashboard</h1><p class="mu">The starting news items are samples. Replace them with real notices.</p><div class="st"><div><b>${us.length}</b>Students</div><div><b>${nw.length}</b>News and deadlines</div><div><b>${T+ex.length}</b>Source links</div></div><p class="ms" role="status">${E(st.m)}</p><div class="g2"><section class="pn"><h2>Post news or a deadline</h2><form id="f-nw"><label>Title<input name="t" required maxlength="140"></label><label>Category<select name="c">${sel(c=>LB[c[0]])}</select></label><label>Deadline date<input name="d" type="date" required></label><label>Link<input name="u" required placeholder="example.gov.in/notice"></label><label class="ck"><input type="checkbox" name="f">Flash in the ticker</label><button class="bt">Post and alert students</button></form></section><section class="pn"><h2>Add a source link</h2><form id="f-lk"><label>Slide<select name="c">${sel(c=>c[1])}</select></label><label>Site name<input name="n" required maxlength="60"></label><label>Link<input name="u" required placeholder="example.com"></label><button class="bt">Add to dropdown</button></form></section></div><section class="pn"><h2>News and deadlines</h2>${nw.map(n=>`<div class="rw"><span><b>${E(n.t)}</b><small>${LB[n.c]}, closes ${E(n.d)} (${lab(days(n.d)).toLowerCase()})</small></span><button class="ob" data-a="del" data-v="${n.id}" aria-label="Delete ${E(n.t)}">Delete</button></div>`).join('')||'<p class="hn">No items yet.</p>'}</section><section class="pn"><h2>Registered students</h2><div class="t2">${us.length?`<table><tr><th>Name</th><th>ID</th><th>Email</th><th>College</th><th>Alerts</th></tr>${us.map(x=>`<tr><td>${E(x.n)}</td><td>${E(x.id)}</td><td>${E(x.e)}</td><td>${E(x.c)}</td><td>${E(x.i.map(k=>LB[k]).join(', '))}</td></tr>`).join('')}</table>`:'<p class="hn">No students have registered yet.</p>'}</div></section></main>`};
+const go=i=>{st.i=(i+5)%5;const t=$('#tr');if(!t)return;t.style.transform=`translateX(-${st.i*100}%)`;[...t.children].forEach((s,j)=>{s.inert=j!=st.i;s.setAttribute('aria-hidden',j!=st.i)});$$('.dt').forEach((d,j)=>d.classList.toggle('on',j==st.i))};
+const ping=u=>{try{const k='scp_bn_'+u.id,t=new Date().toDateString();if(Notification.permission=='granted'&&L(k,'')!=t){alerts(u).filter(x=>x.k<=3).forEach(x=>new Notification('Deadline '+lab(x.k).toLowerCase(),{body:x.t}));W(k,t)}}catch(e){}};
+const render=()=>{clearInterval(tm);const s=L('scp_s',null);let h,u;
+if(!s)h=auth();else if(s.r=='a')h=admin();else{u=users().find(x=>x.id==s.id);if(u)h=stud(u);else{W('scp_s',null);h=auth()}}
+App.innerHTML=h;
+if(u&&$('#tr')){go(st.i);if(!matchMedia('(prefers-reduced-motion: reduce)').matches)tm=setInterval(()=>{if(!$('.cr:hover,.cr:focus-within'))go(st.i+1)},6500);ping(u)}};
+document.addEventListener('submit',async e=>{e.preventDefault();const f=e.target,d=new FormData(f),g=k=>String(d.get(k)||'').trim();st.e='';st.m='';
+if(f.id=='f-in'){const k=g('id').toLowerCase(),u=users().find(x=>x.e==k||x.id.toLowerCase()==k);if(u&&u.h==await H(u.e+d.get('pw')))W('scp_s',{r:'s',id:u.id});else st.e='Wrong ID or password. Check them and try again.'}
+else if(f.id=='f-ad'){if(g('id')=='admin'&&d.get('pw')=='admin123')W('scp_s',{r:'a'});else st.e='Wrong admin ID or password.'}
+else if(f.id=='f-rg'){const em=g('e').toLowerCase(),us=users();if(us.some(x=>x.e==em))st.e='This email is already registered. Use the Student login tab.';else{let n;do n='SCP'+(1000+Math.floor(Math.random()*9000));while(us.some(x=>x.id==n));us.push({id:n,n:g('n'),e:em,p:g('p'),c:g('c'),y:g('y'),s:g('s'),i:d.getAll('i'),h:await H(em+d.get('pw'))});W('scp_u',us);W('scp_s',{r:'s',id:n})}}
+else if(f.id=='f-nw'){const u=fx(g('u'));if(!u)st.m='Enter a valid link, such as example.gov.in/notice.';else{W('scp_n',[{id:'n'+Date.now(),t:g('t'),c:g('c'),d:g('d'),u,f:d.get('f')?1:0},...news()]);st.m='Posted. Students with this interest now see it in the ticker and in their alerts.'}}
+else if(f.id=='f-lk'){const u=fx(g('u'));if(!u)st.m='Enter a valid link, such as example.com.';else{W('scp_x',[...L('scp_x',[]),{c:g('c'),n:g('n'),u}]);st.m='Added. It now appears in that slide’s dropdown.'}}
+render()});
+document.addEventListener('click',e=>{const t=e.target.closest('[data-a]');if(!t)return;const a=t.dataset.a,v=t.dataset.v;
+if(a=='tab'){st.a=v;st.e='';render()}
+else if(a=='out'){W('scp_s',null);st={a:'in',e:'',m:'',i:0};render()}
+else if(a=='prev')go(st.i-1);else if(a=='next')go(st.i+1);else if(a=='dot')go(+v);
+else if(a=='bell'){const p=$('#bp');p.hidden=!p.hidden;if(!p.hidden){const u=users().find(x=>x.id==L('scp_s',{}).id);if(u){W('scp_seen_'+u.id,alerts(u).map(x=>x.id));$('#bgc').hidden=true}}}
+else if(a=='notif'){try{Notification.requestPermission().then(render)}catch(x){}}
+else if(a=='del'){W('scp_n',news().filter(x=>x.id!=v));render()}});
+document.addEventListener('change',e=>{const s=e.target.closest('.sel');if(!s)return;const a=s.closest('.dd').querySelector('.go');s.value?a.href=s.value:a.removeAttribute('href');a.classList.toggle('off',!s.value);a.setAttribute('aria-disabled',!s.value)});
+document.addEventListener('keydown',e=>{if(e.key=='Escape'){const p=$('#bp');if(p)p.hidden=true}});
+render();
+})();
+</script>
+</body>
+</html>
